@@ -197,6 +197,9 @@ class AppointmentRepository
         }
 
         $workStart = $date->copy()->setTimeFromTimeString($workingHour->start_time);
+        if($workStart->lt(now())) {
+            $workStart = now()->addMinutes(10);
+        }
         $workEnd   = $date->copy()->setTimeFromTimeString($workingHour->end_time);
 
         // المواعيد الحالية عند الدكتور
