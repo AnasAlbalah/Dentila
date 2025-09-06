@@ -24,7 +24,7 @@ class PaymentController extends Controller
         try {
             // ننشئ PaymentIntent في Stripe
             $paymentIntent = PaymentIntent::create([
-                'amount' => $request->amount * 100,
+                'amount' => $request->amount * 10000,
                 'currency' => $request->currency,
                 'automatic_payment_methods' => [
                     'enabled' => true,
