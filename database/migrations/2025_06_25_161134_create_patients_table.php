@@ -21,11 +21,11 @@ return new class extends Migration
             $table->string('phone_number')->unique();
             $table->date('birthdate');
             $table->boolean('gender');
-            $table->string('job')->nullable()->default(null);
-            $table->string('marital_status')->nullable()->default(null);
-            $table->string('address')->nullable()->default(null);
-            $table->string('social_history')->nullable()->default(null);
-            $table->string('note')->nullable()->default(null);
+            $table->text('job')->nullable()->default(null);
+            $table->text('marital_status')->nullable()->default(null);
+            $table->text('address')->nullable()->default(null);
+            $table->text('social_history')->nullable()->default(null);
+            $table->text('note')->nullable()->default(null);
             $table->timestamps();
         });
     }
