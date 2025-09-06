@@ -19,6 +19,8 @@ Schedule::command('patients:payment-reminders')->weeklyOn(5, '9:00');
 
 Schedule::command('evaluations:send-reminders')->dailyAt('8:00');
 
+Schedule::command('db:backup')->dailyAt('06:00');
+
 Schedule::job(new \App\Jobs\SendAppointmentReminders)->hourly();
 
 Schedule::job(new \App\Jobs\UpdateAppointmentStatuses)->everyFiveMinutes();
