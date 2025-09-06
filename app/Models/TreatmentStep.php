@@ -35,6 +35,6 @@ class TreatmentStep extends Model
     public function treatmentSubsteps(): HasMany
     {
         return $this->hasMany(TreatmentSubstep::class)
-            ->orderBy('queue')->orderBy('created_ut');
+            ->orderBy('queue')->orderBy('created_at');
     }
 }

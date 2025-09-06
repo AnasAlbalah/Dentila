@@ -28,6 +28,6 @@ class TreatmentPlan extends Model
     public function treatmentSteps(): HasMany
     {
         return $this->hasMany(TreatmentStep::class)
-            ->orderBy('queue')->orderBy('created_ut');
+            ->orderBy('queue')->orderBy('created_at');
     }
 }
