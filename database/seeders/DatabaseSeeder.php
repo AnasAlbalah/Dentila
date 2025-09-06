@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
             AppointmentStatusSeeder::class,
             AppointmentSeeder::class,
             QueueTurnStatusSeeder::class,
+            CheckInCodeSeeder::class,
         ]);
     }
 }
