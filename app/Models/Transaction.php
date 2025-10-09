@@ -5,9 +5,12 @@ namespace App\Models;
 use App\Events\TransactionCreated;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Transaction extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'patient_account_id',
         'patient_treatment_id',

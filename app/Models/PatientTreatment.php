@@ -6,11 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class PatientTreatment extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'patient_id',
         'name',
@@ -21,6 +24,8 @@ class PatientTreatment extends Model
         'diagnoses',
         'finished',
         'complete_percentage',
+        'created_at',
+        'updated_at'
     ];
 
     protected static function booted()
@@ -62,7 +67,7 @@ class PatientTreatment extends Model
     public function steps(): HasMany
     {
         return $this->hasMany(related: PatientTreatmentStep::class)
-            ->orderBy('queue')->orderBy('created_ut');
+            ->orderBy('queue')->orderBy('created_at');
     }
 
     public function substeps(): HasManyThrough

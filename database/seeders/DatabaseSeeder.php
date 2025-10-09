@@ -13,14 +13,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'admin',
-        //     'phone_number' => 'admin',
-        //     'password' => 'admin'
-        // ]);
-
         $this->call([
             RolesPermissionsSeeder::class,
             MedicationSeeder::class,
@@ -39,5 +31,15 @@ class DatabaseSeeder extends Seeder
             QueueTurnStatusSeeder::class,
             CheckInCodeSeeder::class,
         ]);
+
+        \App\Models\Patient::factory(25)->create()->each(function ($patient) {
+            \App\Models\PatientAccount::factory()->create([
+                'patient_id' => $patient->id
+            ]);
+        });
+        \App\Models\PatientTreatment::factory(25)->create();
+        \App\Models\Appointment::factory(50)->create();
+        \App\Models\Transaction::factory(50)->create();
+        \App\Models\TreatmentEvaluation::factory(15)->create();
     }
 }
